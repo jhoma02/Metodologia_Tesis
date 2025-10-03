@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodología Híbrida - Estimación de Recursos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 1.2em;
+            margin-bottom: 50px;
+        }
+
+        .stage {
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stage-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stage-header:hover {
+            transform: translateX(10px);
+        }
+
+        .stage-1 .stage-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .stage-2 .stage-header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .stage-3 .stage-header {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .boxes {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .stage-1 .box {
+            border-left-color: #4facfe;
+        }
+
+        .stage-2 .box {
+            border-left-color: #fa709a;
+        }
+
+        .stage-3 .box {
+            border-left-color: #30cfd0;
+        }
+
+        .box-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .box-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .box-content {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+
+        .box-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .box-content li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .box-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .formula {
+            background: #f7fafc;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+            color: #2d3748;
+            border: 2px dashed #cbd5e0;
+        }
+
+        .arrow {
+            text-align: center;
+            font-size: 3em;
+            color: #cbd5e0;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .final-output {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            margin-top: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .final-output .icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .boxes {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Metodología Híbrida para Estimación de Recursos</h1>
+        <p class="subtitle">Machine Learning → Geoestadística</p>
+
+        <!-- ETAPA 1: PREPARACIÓN DE DATOS -->
+        <div class="stage stage-1">
+            <div class="stage-header">
+                <span>🔵</span>
+                <span>ETAPA 1: PREPARACIÓN DE DATOS</span>
+            </div>
+            <div class="boxes">
+                <div class="box">
+                    <span class="box-icon">📊</span>
+                    <div class="box-title">Datos Brutos de Sondaje</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Coordenadas espaciales (X, Y, Z)</li>
+                            <li>Leyes numéricas (Cu, Au, etc.)</li>
+                            <li>Litología categórica</li>
+                            <li>Variables geometalúrgicas</li>
+                            <li>Datos multivariados heterogéneos</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box">
+                    <span class="box-icon">⚙️</span>
+                    <div class="box-title">Preprocesamiento Obligatorio</div>
+                    <div class="box-content">
+                        <strong>Variables Numéricas:</strong>
+                        <div class="formula">Z = (X - μ) / σ</div>
+                        <p style="margin: 10px 0;">Estandarización Z-Score para normalización</p>
+                        <strong>Variables Categóricas:</strong>
+                        <ul>
+                            <li>Codificación One-Hot</li>
+                            <li>Label Encoding según tipo de litología</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <!-- ETAPA 2: MACHINE LEARNING -->
+        <div class="stage stage-2">
+            <div class="stage-header">
+                <span>🟠</span>
+                <span>ETAPA 2: MACHINE LEARNING - DEFINICIÓN DE DOMINIOS</span>
+            </div>
+            <div class="boxes">
+                <div class="box">
+                    <span class="box-icon">🔍</span>
+                    <div class="box-title">Determinación de K Óptimo</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Método del Codo (Elbow Method)</li>
+                            <li>Coeficiente de Silueta (Silhouette Score)</li>
+                            <li>Análisis de Inercia</li>
+                            <li>Validación cruzada del número de clústeres</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box">
+                    <span class="box-icon">🤖</span>
+                    <div class="box-title">K-Prototypes Clustering</div>
+                    <div class="box-content">
+                        <strong>Función de Disimilitud Mixta:</strong>
+                        <div class="formula">d(x,y) = d<sub>num</sub>(x,y) + λ · d<sub>cat</sub>(x,y)</div>
+                        <ul>
+                            <li>d<sub>num</sub>: Distancia Euclidiana para variables numéricas</li>
+                            <li>d<sub>cat</sub>: Distancia de Hamming para categóricas</li>
+                            <li>λ: Parámetro de ponderación</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box">
+                    <span class="box-icon">✨</span>
+                    <div class="box-title">Dominios Geometalúrgicos (DG)</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Clústeres 3D identificados</li>
+                            <li>Agrupación basada en similitud geometalúrgica</li>
+                            <li>Etiquetas asignadas a cada muestra</li>
+                            <li>Visualización espacial de dominios</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box">
+                    <span class="box-icon">✅</span>
+                    <div class="box-title">Validación de Dominios</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Coherencia espacial en 3D</li>
+                            <li>Validación con conocimiento geológico experto</li>
+                            <li>Análisis estadístico descriptivo por dominio</li>
+                            <li>Verificación de continuidad espacial</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <!-- ETAPA 3: GEOESTADÍSTICA -->
+        <div class="stage stage-3">
+            <div class="stage-header">
+                <span>🟢</span>
+                <span>ETAPA 3: GEOESTADÍSTICA Y ESTIMACIÓN</span>
+            </div>
+            <div class="boxes">
+                <div class="box">
+                    <span class="box-icon">📈</span>
+                    <div class="box-title">Análisis Geoestadístico por DG</div>
+                    <div class="box-content">
+                        <strong>Para cada dominio identificado:</strong>
+                        <ul>
+                            <li>Capping específico por dominio (outliers)</li>
+                            <li>Análisis exploratorio de datos (EDA)</li>
+                            <li>Estadística descriptiva univariada</li>
+                            <li>Histogramas y gráficos Q-Q</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box">
+                    <span class="box-icon">📊</span>
+                    <div class="box-title">Modelado de Variograma</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Variograma experimental por dominio</li>
+                            <li>Ajuste de modelos teóricos (Esférico, Exponencial, Gaussiano)</li>
+                            <li>Parámetros: Nugget, Sill, Range</li>
+                            <li>Anisotropía direccional considerada</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box">
+                    <span class="box-icon">🎯</span>
+                    <div class="box-title">Kriging Ordinario</div>
+                    <div class="box-content">
+                        <strong>Estimación por dominio:</strong>
+                        <ul>
+                            <li>Uso de variogramas específicos por DG</li>
+                            <li>Estrategia de búsqueda optimizada</li>
+                            <li>Ponderadores óptimos calculados</li>
+                            <li>Varianza de estimación minimizada</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="box">
+                    <span class="box-icon">✔️</span>
+                    <div class="box-title">Validación Final</div>
+                    <div class="box-content">
+                        <ul>
+                            <li>Comparación con método tradicional</li>
+                            <li>Validación cruzada (cross-validation)</li>
+                            <li>Cuantificación del valor añadido</li>
+                            <li>Reducción del error de estimación</li>
+                            <li>Análisis de incertidumbre</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OUTPUT FINAL -->
+        <div class="final-output">
+            <span class="icon">🏗️</span>
+            <div>MODELO DE BLOQUES 3D FINAL</div>
+            <div style="font-size: 0.7em; margin-top: 15px; opacity: 0.9;">
+                Bloques clasificados por Dominios Geometalúrgicos (DG) con leyes estimadas mediante Kriging Ordinario
+            </div>
+        </div>
+    </div>
+</body>
+</html>
